@@ -105,3 +105,13 @@ export function findBreachCount(body, suffix) {
   if (!body.trim()) throw new Error('Empty breach range response');
   return count;
 }
+
+export function makeMaskedReport(findings, exposureScore, createdAt = new Date().toISOString()) {
+  return {
+    product: 'Data Defender',
+    createdAt,
+    privacyNote: 'Analysis ran locally in your browser. This report contains masked findings only.',
+    exposureScore,
+    findings: findings.map(({ type, severity, preview, line }) => ({ type, severity, preview, line })),
+  };
+}

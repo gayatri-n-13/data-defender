@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { findBreachCount, luhn, mask, scanText, sha1Hex, strengthFor } from '../src/security.js';
+import { findBreachCount, luhn, makeMaskedReport, mask, scanText, sha1Hex, strengthFor } from '../src/security.js';
 
 test('scanner finds supported identifiers, orders them by position, and masks values', () => {
   const findings = scanText('email: Alex@example.com\nphone: +91 9876543210\nidentity: 1234 5678 9012\nPAN: ABCDE1234F');
@@ -30,6 +30,16 @@ test('mask never returns a complete identifier', () => {
   for (const value of ['1234', '9876543210', '5555555555554444']) {
     assert.notEqual(mask(value), value);
   }
+});
+
+test('download report data includes masked findings and never includes source text', () => {
+  const raw = 'private.person@example.com';
+  const findings = scanText(raw);
+  const report = makeMaskedReport(findings, 88, '2026-01-01T00:00:00.000Z');
+  const serialized = JSON.stringify(report);
+  assert.match(serialized, /private by design|masked findings/i);
+  assert.equal(serialized.includes(raw), false);
+  assert.deepEqual(Object.keys(report.findings[0]).sort(), ['line', 'preview', 'severity', 'type']);
 });
 
 test('password estimate distinguishes empty, weak, and longer mixed passwords', () => {

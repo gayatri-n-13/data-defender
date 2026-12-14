@@ -41,4 +41,11 @@ class ApiControllerTest {
             .andExpect(status().isOk())
             .andExpect(header().string("Access-Control-Allow-Origin", "http://127.0.0.1:5173"));
     }
+
+    @Test
+    void invalidHashPrefixIsRejectedBeforeOutboundLookup() throws Exception {
+        mockMvc.perform(get("/api/v1/passwords/range/not-a-hash"))
+            .andExpect(status().isBadRequest())
+            .andExpect(jsonPath("$.error").value("Invalid request"));
+    }
 }
