@@ -1,6 +1,6 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { Activity, ArrowRight, ArrowUpRight, BadgeCheck, Check, CheckCircle2, ChevronRight, CircleHelp, ClipboardCheck, Download, Eye, EyeOff, Fingerprint, KeyRound, LayoutDashboard, LockKeyhole, Menu, ScanSearch, Shield, ShieldAlert, ShieldCheck, Sparkles, X } from 'lucide-react';
+import { Activity, ArrowDownRight, ArrowRight, ArrowUpRight, BadgeCheck, Check, CheckCircle2, ChevronRight, CircleHelp, ClipboardCheck, Download, Eye, EyeOff, Fingerprint, KeyRound, LayoutDashboard, LockKeyhole, Menu, ScanSearch, Shield, ShieldAlert, ShieldCheck, Sparkles, X } from 'lucide-react';
 import { findBreachCount, makeMaskedReport, scanText, sha1Hex, strengthFor } from './security.js';
 import './style.css';
 
