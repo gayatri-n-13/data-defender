@@ -9,8 +9,9 @@
 
 ## Trust boundaries
 1. Browser UI: processes raw text and password locally.
-2. Spring Boot API: receives only a 5-character hexadecimal hash prefix.
-3. Pwned Passwords service: receives that prefix and returns matching hash suffixes.
+2. Spring Boot API: receives only a 5-character hexadecimal hash prefix for breach checks, and separately fetches public CERT-In advisory listings when requested.
+3. Pwned Passwords service: receives the hash prefix and returns matching hash suffixes.
+4. CERT-In public website: provides advisory titles, dates and official links; no user scan text or password is sent to CERT-In.
 
 ## Adversaries and abuse cases
 - Curious/unauthorised person looking over the user's shoulder.
@@ -26,6 +27,7 @@
 | Raw PII disclosure to backend | Scan in browser; no raw text API | Browser extensions or compromised device can still observe input |
 | Password disclosure | Strength check and hashing in browser; no password endpoint | A compromised browser/device can capture keystrokes |
 | Password lookup privacy | k-anonymity prefix protocol; suffix matched locally | Prefix may reveal a small candidate set; use only trusted endpoint/TLS |
+| Threat-intelligence scope | Display only public CERT-In advisories with official links; keep severity separate from PII findings | Public advisories do not provide restricted or person-specific exposure data |
 | Malicious oversized text | Client-side size cap | Browser resource limits vary |
 | API misuse | Prefix validation, strict CORS, timeouts | CORS is not authentication; add rate limiting at gateway |
 | Clickjacking/MIME attacks | CSP, frame and content-type headers | Production proxy must preserve headers |

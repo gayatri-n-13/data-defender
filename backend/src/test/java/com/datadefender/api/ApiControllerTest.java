@@ -48,4 +48,13 @@ class ApiControllerTest {
             .andExpect(status().isBadRequest())
             .andExpect(jsonPath("$.error").value("Invalid request"));
     }
+
+    @Test
+    void intelligenceEndpointAllowsTheLocalFrontend() throws Exception {
+        mockMvc.perform(options("/api/v1/intelligence/cert-in")
+                .header("Origin", "http://127.0.0.1:5173")
+                .header("Access-Control-Request-Method", "GET"))
+            .andExpect(status().isOk())
+            .andExpect(header().string("Access-Control-Allow-Origin", "http://127.0.0.1:5173"));
+    }
 }
